@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fc">
+    <meta name="description" content="Vani is a multilingual, voice-first personal assistant prototype for everyday tasks.">
+    <link rel="icon" href="data:,">
+    <title>Vani — your everyday assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" data-view="home" aria-label="Vani home">
+          <span class="brand-mark" aria-hidden="true">வ</span>
+          <span><strong>vani</strong><small>YOUR EVERYDAY ASSISTANT</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="home"><span aria-hidden="true">⌂</span>Home</button>
+          <button class="nav-item" data-view="conversations"><span aria-hidden="true">▤</span>Conversations</button>
+          <button class="nav-item" data-view="reminders"><span aria-hidden="true">◷</span>Reminders <span class="nav-count" id="reminder-count">2</span></button>
+          <button class="nav-item" data-view="automations"><span aria-hidden="true">⤳</span>Automations</button>
+          <button class="nav-item" data-view="messages"><span aria-hidden="true">▱</span>Messages</button>
+          <button class="nav-item" data-view="security"><span aria-hidden="true">♢</span>Security</button>
+          <button class="nav-item" data-view="activity"><span aria-hidden="true">◴</span>Activity</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="nav-item" data-view="settings"><span aria-hidden="true">⚙</span>Settings</button>
+          <div class="profile-card">
+            <div class="avatar">A</div>
+            <div><strong>Hi, Ananya</strong><small>Personal space</small></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <header class="topbar">
+          <button class="mobile-brand" data-view="home" aria-label="Vani home"><span class="brand-mark">வ</span><strong>vani</strong></button>
+          <div class="connection-status"><span class="status-dot"></span><span>Demo mode</span><span class="status-divider">·</span><span>No apps connected</span></div>
+          <button class="icon-button" data-view="settings" aria-label="Settings" title="Settings">⚙</button>
+        </header>
+
+        <section class="view active" id="view-home" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">YOUR DAY, MADE EASIER</p>
+              <h1 id="welcome-title">Good morning, Ananya <span aria-hidden="true">☀️</span></h1>
+              <p class="muted">A little help goes a long way. What can I do for you?</p>
+            </div>
+            <button class="date-pill" id="date-pill" aria-label="Today's date">◷ <span>Today</span></button>
+          </div>
+
+          <div class="assistant-card">
+            <div class="assistant-card-top">
+              <div class="assistant-icon" aria-hidden="true">வ</div>
+              <div><strong>I'm here for you</strong><p id="assistant-prompt">Speak or type naturally. You can switch languages any time.</p></div>
+              <span class="language-chip"><span class="status-dot"></span><span id="current-language-label">English</span></span>
+            </div>
+            <div class="voice-area">
+              <button class="mic-button" id="mic-button" aria-label="Start voice input" title="Start voice input"><span aria-hidden="true">🎙</span></button>
+              <span id="voice-status" class="voice-status" aria-live="polite">Tap to speak</span>
+            </div>
+            <form class="composer" id="composer-form">
+              <label class="sr-only" for="user-input">Type a message to Vani</label>
+              <input id="user-input" type="text" autocomplete="off" placeholder="Try “Remind me to call Amma at 6”">
+              <button class="send-button" type="submit" aria-label="Send message">↑</button>
+            </form>
+            <p class="privacy-note"><span aria-hidden="true">♧</span> Your microphone is only used when you tap it. Your browser may send audio to its speech service; Vani stores no raw audio.</p>
+          </div>
+
+          <div id="conversation-thread" class="conversation-thread" aria-live="polite" aria-label="Conversation"></div>
+          <section id="interpretation-card" class="interpretation-card hidden" aria-label="Proposed action">
+            <div class="section-heading compact-heading"><div><p class="eyebrow">PLEASE CHECK</p><h2>Here's what I understood</h2></div><span class="intent-badge" id="intent-badge">Reminder</span></div>
+            <div id="interpretation-details" class="interpretation-details"></div>
+            <div class="interpretation-actions"><button class="button button-quiet" id="edit-plan">Edit</button><button class="button button-primary" id="confirm-plan">Confirm</button></div>
+          </section>
+
+          <div class="section-heading"><div><p class="eyebrow">A FEW SHORTCUTS</p><h2>What can I help with?</h2></div><button class="text-button" data-view="conversations">What can I say? <span aria-hidden="true">→</span></button></div>
+          <div class="shortcut-grid">
+            <button class="shortcut-card" data-example="Remind me to call Amma at 6 PM"><span class="shortcut-icon peach">◷</span><strong>Set a reminder</strong><small>Never forget a little thing</small><span class="arrow">↗</span></button>
+            <button class="shortcut-card" data-example="Check my timetable tomorrow, remind me 30 minutes before my first class, and draft a message to my group"><span class="shortcut-icon blue">⤳</span><strong>Plan my day</strong><small>Bring your tasks together</small><span class="arrow">↗</span></button>
+            <button class="shortcut-card" data-example="Draft a polite message to Rahul saying I'll be 10 minutes late"><span class="shortcut-icon lavender">▱</span><strong>Draft a message</strong><small>Find the right words</small><span class="arrow">↗</span></button>
+            <button class="shortcut-card" data-example="Check if this courier message is safe: Your parcel is held, pay ₹5 at bit.ly/track-now"><span class="shortcut-icon rose">♢</span><strong>Check a message</strong><small>Pause before you tap</small><span class="arrow">↗</span></button>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="section-heading panel-heading"><div><p class="eyebrow">COMING UP</p><h2>Your reminders</h2></div><button class="text-button" data-view="reminders">See all →</button></div>
+              <div id="home-reminders" class="reminder-list"></div>
+            </section>
+            <section class="panel">
+              <div class="section-heading panel-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Connected apps</h2></div><button class="text-button" data-view="settings">Manage</button></div>
+              <p class="integration-note">These are sample connections for the prototype. Nothing is connected to your accounts.</p>
+              <div class="integration-row"><span class="integration-logo calendar-logo">▦</span><span><strong>Calendar / timetable</strong><small>Sample timetable</small></span><span class="demo-tag">DEMO</span></div>
+              <div class="integration-row"><span class="integration-logo message-logo">◌</span><span><strong>Messages</strong><small>Draft-only preview</small></span><span class="demo-tag">DEMO</span></div>
+            </section>
+          </div>
+          <footer class="prototype-disclosure">Vani is a local prototype. Sample data and simulated app actions are clearly marked; no messages are sent and no external accounts or AI services are connected.</footer>
+        </section>
+
+        <section class="view" id="view-conversations" aria-labelledby="conversations-title">
+          <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1 id="conversations-title">Conversations</h1><p class="muted">Talk naturally, in the language that feels like you.</p></div>
+          <div class="panel conversation-page-panel">
+            <div class="feature-banner"><span class="banner-icon">✦</span><div><strong>Say it your way</strong><p>English, తెలుగు, हिन्दी, தமிழ், ಕನ್ನಡ, বাংলা — switch whenever you like.</p></div></div>
+            <div class="language-picker" aria-label="Conversation language">
+              <button class="language-option selected" data-language="en-IN">English</button><button class="language-option" data-language="te-IN">తెలుగు</button><button class="language-option" data-language="hi-IN">हिन्दी</button><button class="language-option" data-language="ta-IN">தமிழ்</button><button class="language-option" data-language="kn-IN">ಕನ್ನಡ</button><button class="language-option" data-language="bn-IN">বাংলা</button>
+            </div>
+            <div class="examples-list"><h2>Try saying</h2>
+              <button class="example-line" data-example="Remind me to call my professor tomorrow"><span>“</span> Remind me to call my professor tomorrow <span>→</span></button>
+              <button class="example-line" data-example="Check my timetable tomorrow, remind me 30 minutes before my first class, and draft a message to my group"><span>“</span> Check my timetable and let my group know I'll be late <span>→</span></button>
+              <button class="example-line" data-example="Make that 30 minutes earlier"><span>“</span> Make that 30 minutes earlier <span>→</span></button>
+              <button class="example-line" data-example="Switch to Hindi"><span>“</span> Switch to Hindi <span>→</span></button>
+            </div>
+            <p class="integration-note">Speech recognition depends on browser and device support. This demo does not use Sarvam AI or Wispr Flow.</p>
+          </div>
+          <div class="panel voice-preview-panel"><div><p class="eyebrow">VOICE PERSONALITY</p><h2>Make Vani sound like Vani</h2><p class="muted">Choose a style for spoken replies.</p></div><div class="personality-options" role="group" aria-label="Voice personality"><button class="personality-option selected" data-personality="Calm">☁ <span>Calm</span></button><button class="personality-option" data-personality="Friendly">♡ <span>Friendly</span></button><button class="personality-option" data-personality="Professional">✧ <span>Professional</span></button><button class="personality-option" data-personality="Energetic">✦ <span>Energetic</span></button></div></div>
+          <div class="panel conversation-history-panel"><div class="section-heading panel-heading"><div><p class="eyebrow">SAVED ON THIS DEVICE</p><h2>Recent conversation</h2></div><button class="text-button" id="clear-conversation">Clear</button></div><div id="conversation-history" class="conversation-history"><p class="empty-state">Your conversation will appear here.</p></div><p class="integration-note">Conversation text stays in this browser only.</p></div>
+        </section>
+
+        <section class="view" id="view-reminders" aria-labelledby="reminders-title">
+          <div class="page-heading page-heading-row"><div><p class="eyebrow">STAY ON TOP OF THINGS</p><h1 id="reminders-title">Reminders</h1><p class="muted">Little nudges, right when you need them.</p></div><button class="button button-primary" id="add-reminder-button">＋ New reminder</button></div>
+          <div id="reminders-list" class="reminders-page-list"></div>
+          <div class="undo-bar hidden" id="undo-bar" role="status">Reminder deleted. <button id="undo-delete">Undo</button></div>
+        </section>
+
+        <section class="view" id="view-automations" aria-labelledby="automations-title">
+          <div class="page-heading"><p class="eyebrow">LESS TO JUGGLE</p><h1 id="automations-title">Automations</h1><p class="muted">Multi-step plans, ready for your approval.</p></div>
+          <div class="panel workflow-panel"><div class="workflow-top"><span class="shortcut-icon blue">⤳</span><span class="demo-tag">SAMPLE WORKFLOW</span></div><h2>Before your first class</h2><p class="muted">Check the sample timetable, set a reminder, and draft a group message.</p>
+            <ol class="workflow-steps"><li><span>1</span><div><strong>Look up first class</strong><small>Sample timetable · tomorrow, 9:00 AM</small></div><span class="step-source">DEMO</span></li><li><span>2</span><div><strong>Set reminder</strong><small>30 minutes before · 8:30 AM</small></div><span class="step-source">APPROVAL NEEDED</span></li><li><span>3</span><div><strong>Draft group message</strong><small>“I may be a little late to class tomorrow.”</small></div><span class="step-source">NOT SENT</span></li></ol>
+            <div class="workflow-actions"><button class="button button-quiet" id="workflow-edit">Edit plan</button><button class="button button-quiet" id="workflow-save-automation">Save as routine</button><button class="button button-primary" id="workflow-approve">Approve reminder & save draft</button></div><p class="integration-note">No calendar is connected. The timetable above is sample data; approving only saves a local reminder and message draft.</p>
+          </div>
+          <div class="panel"><div class="section-heading panel-heading"><div><p class="eyebrow">YOUR ROUTINES</p><h2>Saved automations</h2></div><span class="demo-tag">LOCAL DEMO</span></div><div id="saved-automations" class="saved-automations"><p class="empty-state">Save a plan as a routine to run it again.</p></div><p class="integration-note">Routines are saved on this device and run only when you choose. Connected apps are not available in this demo.</p></div>
+        </section>
+
+        <section class="view" id="view-messages" aria-labelledby="messages-title">
+          <div class="page-heading"><p class="eyebrow">WORDS THAT FEEL RIGHT</p><h1 id="messages-title">Messages</h1><p class="muted">Draft thoughtful messages. Review before anything is sent.</p></div>
+          <div class="panel message-compose-panel"><div class="message-form-grid"><label>To<input id="message-recipient" type="text" placeholder="Choose a recipient"></label><label>Tone<select id="message-tone"><option>Friendly</option><option>Polite</option><option>Professional</option><option>Casual</option></select></label></div><label>What would you like to say?<textarea id="message-request" rows="3" placeholder="For example: I'll be 10 minutes late"></textarea></label><button class="button button-primary" id="make-draft">Create draft</button>
+            <div id="draft-preview" class="draft-preview hidden"><div class="draft-heading"><span class="demo-tag">DRAFT ONLY</span><button class="text-button" id="edit-draft">Edit</button></div><label for="draft-text">Review your message</label><textarea id="draft-text" rows="4"></textarea><p class="integration-note">This prototype cannot send messages. Copy or save your draft; sending is not available.</p><button class="button button-quiet" id="save-draft">Save draft</button></div>
+          </div>
+          <div class="panel"><div class="section-heading panel-heading"><div><p class="eyebrow">SAVED LOCALLY</p><h2>Your drafts</h2></div></div><div id="saved-drafts" class="saved-drafts"><p class="empty-state">Your saved drafts will appear here.</p></div></div>
+        </section>
+
+        <section class="view" id="view-security" aria-labelledby="security-title">
+          <div class="page-heading"><p class="eyebrow security-eyebrow">PAUSE. CHECK. THEN DECIDE.</p><h1 id="security-title">Security Center</h1><p class="muted">Spot warning signs in messages, links, payment requests, and offers.</p></div>
+          <div class="security-banner"><span aria-hidden="true">♢</span><p><strong>A check can’t guarantee a message is safe.</strong> When in doubt, verify with the person or organisation using a contact method you already trust.</p></div>
+          <div class="panel security-check-panel"><label for="security-input">Paste a message, UPI request, courier link, or job offer</label><textarea id="security-input" rows="5" placeholder="Paste the message here. Avoid including passwords, OTPs, or private account details."></textarea><div class="security-actions"><span class="integration-note">Analysis happens in this browser using simple warning-sign checks.</span><button class="button button-primary" id="analyze-message">Check warning signs</button></div><div id="security-result" class="security-result hidden" aria-live="polite"></div></div>
+          <div class="security-tips"><h2>Things to look out for</h2><div class="tip-grid"><div><span>01</span><strong>Urgency & threats</strong><p>Pressure to act now, or threats that an account will be blocked.</p></div><div><span>02</span><strong>Unexpected links</strong><p>Shortened or misspelled website addresses and unfamiliar domains.</p></div><div><span>03</span><strong>Payment requests</strong><p>Requests to scan a QR code or enter a UPI PIN to receive money.</p></div></div></div>
+        </section>
+
+        <section class="view" id="view-activity" aria-labelledby="activity-title">
+          <div class="page-heading"><p class="eyebrow">A LITTLE PEACE OF MIND</p><h1 id="activity-title">Activity</h1><p class="muted">See what Vani has done in this demo.</p></div>
+          <div class="panel"><div class="section-heading panel-heading"><div><p class="eyebrow">RECENT</p><h2>Activity history</h2></div><button class="text-button" id="clear-activity">Clear history</button></div><div id="activity-list" class="activity-list"></div></div>
+          <p class="integration-note activity-disclosure">Activity is stored in this browser only. Clearing site data removes it.</p>
+        </section>
+
+        <section class="view" id="view-settings" aria-labelledby="settings-title">
+          <div class="page-heading"><p class="eyebrow">YOUR PREFERENCES</p><h1 id="settings-title">Settings</h1><p class="muted">Make Vani work the way you do.</p></div>
+          <div class="panel settings-panel"><div class="settings-section"><div><h2>Language</h2><p class="muted">Choose the language for voice recognition.</p></div><select id="settings-language" aria-label="Recognition language"><option value="en-IN">English (India)</option><option value="te-IN">Telugu (తెలుగు)</option><option value="hi-IN">Hindi (हिन्दी)</option><option value="ta-IN">Tamil (தமிழ்)</option><option value="kn-IN">Kannada (ಕನ್ನಡ)</option><option value="bn-IN">Bengali (বাংলা)</option></select></div>
+            <div class="settings-section"><div><h2>Voice personality</h2><p class="muted">Choose how Vani speaks.</p></div><select id="settings-personality" aria-label="Voice personality"><option>Calm</option><option>Friendly</option><option>Professional</option><option>Energetic</option></select></div>
+            <div class="settings-section"><div><h2>Safe Mode</h2><p class="muted">Ask before saving reminders or changing a plan.</p></div><label class="switch"><input id="safe-mode" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Enable Safe Mode</span></label></div>
+            <div class="settings-section"><div><h2>Reduced motion</h2><p class="muted">Use fewer animations across the app.</p></div><label class="switch"><input id="reduced-motion" type="checkbox"><span class="switch-track"></span><span class="sr-only">Enable reduced motion</span></label></div>
+            <div class="settings-section"><div><h2>Microphone & privacy</h2><p class="muted">Your microphone is never activated automatically. Speech recognition and voice playback are handled by your browser when supported. Your browser may send audio to its speech service; Vani does not store raw audio.</p></div><span class="privacy-lock">⌑</span></div>
+            <div class="settings-section"><div><h2>Integrations</h2><p class="muted">Calendar, messaging, and Sarvam AI/Wispr Flow integrations are not connected in this prototype.</p></div><span class="demo-tag">DEMO MODE</span></div>
+          </div>
+          <button class="button button-quiet reset-button" id="reset-demo">Reset sample data</button>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="reminder-dialog" class="reminder-dialog">
+      <form method="dialog" id="reminder-form">
+        <div class="dialog-heading"><div><p class="eyebrow">MAKE A NOTE</p><h2 id="reminder-dialog-title">New reminder</h2></div><button class="icon-button" value="cancel" aria-label="Close dialog">×</button></div>
+        <label for="reminder-title-input">What should I remind you about?</label><input id="reminder-title-input" type="text" maxlength="120" required placeholder="e.g. Call Amma">
+        <div class="reminder-fields"><label for="reminder-date">Date<input id="reminder-date" type="date" required></label><label for="reminder-time">Time<input id="reminder-time" type="time" required></label></div>
+        <label class="repeat-label" for="reminder-repeat">Repeat<select id="reminder-repeat"><option value="Never">Never</option><option value="Daily">Daily</option><option value="Weekly">Weekly</option></select></label>
+        <label class="notify-option"><input id="reminder-notify" type="checkbox"> Notify me on this device <span class="integration-note">Only while this page is open. Your browser may ask permission.</span></label>
+        <div class="dialog-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="save-reminder" value="default">Save reminder</button></div>
+      </form>
+    </dialog>
+  </body>
+</html>
