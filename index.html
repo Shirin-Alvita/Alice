@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f8fc">
     <meta name="description" content="Vani is a multilingual, voice-first personal assistant prototype for everyday tasks.">
+    <link rel="icon" href="data:,">
     <title>Vani — your everyday assistant</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
@@ -13,7 +14,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#home" aria-label="Vani home">
+        <a class="brand" href="#home" data-view="home" aria-label="Vani home">
           <span class="brand-mark" aria-hidden="true">வ</span>
           <span><strong>vani</strong><small>YOUR EVERYDAY ASSISTANT</small></span>
         </a>
@@ -41,7 +42,7 @@
         <header class="topbar">
           <button class="mobile-brand" data-view="home" aria-label="Vani home"><span class="brand-mark">வ</span><strong>vani</strong></button>
           <div class="connection-status"><span class="status-dot"></span><span>Demo mode</span><span class="status-divider">·</span><span>No apps connected</span></div>
-          <button class="icon-button notification-button" aria-label="Notifications" title="Notifications">♧<span class="notification-dot"></span></button>
+          <button class="icon-button" data-view="settings" aria-label="Settings" title="Settings">⚙</button>
         </header>
 
         <section class="view active" id="view-home" aria-labelledby="welcome-title">
@@ -69,7 +70,7 @@
               <input id="user-input" type="text" autocomplete="off" placeholder="Try “Remind me to call Amma at 6”">
               <button class="send-button" type="submit" aria-label="Send message">↑</button>
             </form>
-            <p class="privacy-note"><span aria-hidden="true">♧</span> Your microphone is only used when you tap it. Voice features use your browser.</p>
+            <p class="privacy-note"><span aria-hidden="true">♧</span> Your microphone is only used when you tap it. Your browser may send audio to its speech service; Vani stores no raw audio.</p>
           </div>
 
           <div id="conversation-thread" class="conversation-thread" aria-live="polite" aria-label="Conversation"></div>
@@ -118,6 +119,7 @@
             <p class="integration-note">Speech recognition depends on browser and device support. This demo does not use Sarvam AI or Wispr Flow.</p>
           </div>
           <div class="panel voice-preview-panel"><div><p class="eyebrow">VOICE PERSONALITY</p><h2>Make Vani sound like Vani</h2><p class="muted">Choose a style for spoken replies.</p></div><div class="personality-options" role="group" aria-label="Voice personality"><button class="personality-option selected" data-personality="Calm">☁ <span>Calm</span></button><button class="personality-option" data-personality="Friendly">♡ <span>Friendly</span></button><button class="personality-option" data-personality="Professional">✧ <span>Professional</span></button><button class="personality-option" data-personality="Energetic">✦ <span>Energetic</span></button></div></div>
+          <div class="panel conversation-history-panel"><div class="section-heading panel-heading"><div><p class="eyebrow">SAVED ON THIS DEVICE</p><h2>Recent conversation</h2></div><button class="text-button" id="clear-conversation">Clear</button></div><div id="conversation-history" class="conversation-history"><p class="empty-state">Your conversation will appear here.</p></div><p class="integration-note">Conversation text stays in this browser only.</p></div>
         </section>
 
         <section class="view" id="view-reminders" aria-labelledby="reminders-title">
@@ -130,9 +132,9 @@
           <div class="page-heading"><p class="eyebrow">LESS TO JUGGLE</p><h1 id="automations-title">Automations</h1><p class="muted">Multi-step plans, ready for your approval.</p></div>
           <div class="panel workflow-panel"><div class="workflow-top"><span class="shortcut-icon blue">⤳</span><span class="demo-tag">SAMPLE WORKFLOW</span></div><h2>Before your first class</h2><p class="muted">Check the sample timetable, set a reminder, and draft a group message.</p>
             <ol class="workflow-steps"><li><span>1</span><div><strong>Look up first class</strong><small>Sample timetable · tomorrow, 9:00 AM</small></div><span class="step-source">DEMO</span></li><li><span>2</span><div><strong>Set reminder</strong><small>30 minutes before · 8:30 AM</small></div><span class="step-source">APPROVAL NEEDED</span></li><li><span>3</span><div><strong>Draft group message</strong><small>“I may be a little late to class tomorrow.”</small></div><span class="step-source">NOT SENT</span></li></ol>
-            <div class="workflow-actions"><button class="button button-quiet" id="workflow-edit">Edit plan</button><button class="button button-primary" id="workflow-approve">Approve reminder & save draft</button></div><p class="integration-note">No calendar is connected. The timetable above is sample data; approving only saves a local reminder and message draft.</p>
+            <div class="workflow-actions"><button class="button button-quiet" id="workflow-edit">Edit plan</button><button class="button button-quiet" id="workflow-save-automation">Save as routine</button><button class="button button-primary" id="workflow-approve">Approve reminder & save draft</button></div><p class="integration-note">No calendar is connected. The timetable above is sample data; approving only saves a local reminder and message draft.</p>
           </div>
-          <div class="panel"><div class="section-heading panel-heading"><div><p class="eyebrow">YOUR ROUTINES</p><h2>Saved automations</h2></div><span class="demo-tag">0 ACTIVE</span></div><p class="empty-state">Your routines will show up here once you create one.</p></div>
+          <div class="panel"><div class="section-heading panel-heading"><div><p class="eyebrow">YOUR ROUTINES</p><h2>Saved automations</h2></div><span class="demo-tag">LOCAL DEMO</span></div><div id="saved-automations" class="saved-automations"><p class="empty-state">Save a plan as a routine to run it again.</p></div><p class="integration-note">Routines are saved on this device and run only when you choose. Connected apps are not available in this demo.</p></div>
         </section>
 
         <section class="view" id="view-messages" aria-labelledby="messages-title">
@@ -162,7 +164,7 @@
             <div class="settings-section"><div><h2>Voice personality</h2><p class="muted">Choose how Vani speaks.</p></div><select id="settings-personality" aria-label="Voice personality"><option>Calm</option><option>Friendly</option><option>Professional</option><option>Energetic</option></select></div>
             <div class="settings-section"><div><h2>Safe Mode</h2><p class="muted">Ask before saving reminders or changing a plan.</p></div><label class="switch"><input id="safe-mode" type="checkbox" checked><span class="switch-track"></span><span class="sr-only">Enable Safe Mode</span></label></div>
             <div class="settings-section"><div><h2>Reduced motion</h2><p class="muted">Use fewer animations across the app.</p></div><label class="switch"><input id="reduced-motion" type="checkbox"><span class="switch-track"></span><span class="sr-only">Enable reduced motion</span></label></div>
-            <div class="settings-section"><div><h2>Microphone & privacy</h2><p class="muted">Your microphone is never activated automatically. Speech recognition and voice playback are handled by your browser when supported. No raw audio is stored by Vani.</p></div><span class="privacy-lock">⌑</span></div>
+            <div class="settings-section"><div><h2>Microphone & privacy</h2><p class="muted">Your microphone is never activated automatically. Speech recognition and voice playback are handled by your browser when supported. Your browser may send audio to its speech service; Vani does not store raw audio.</p></div><span class="privacy-lock">⌑</span></div>
             <div class="settings-section"><div><h2>Integrations</h2><p class="muted">Calendar, messaging, and Sarvam AI/Wispr Flow integrations are not connected in this prototype.</p></div><span class="demo-tag">DEMO MODE</span></div>
           </div>
           <button class="button button-quiet reset-button" id="reset-demo">Reset sample data</button>
@@ -176,6 +178,7 @@
         <label for="reminder-title-input">What should I remind you about?</label><input id="reminder-title-input" type="text" maxlength="120" required placeholder="e.g. Call Amma">
         <div class="reminder-fields"><label for="reminder-date">Date<input id="reminder-date" type="date" required></label><label for="reminder-time">Time<input id="reminder-time" type="time" required></label></div>
         <label class="repeat-label" for="reminder-repeat">Repeat<select id="reminder-repeat"><option value="Never">Never</option><option value="Daily">Daily</option><option value="Weekly">Weekly</option></select></label>
+        <label class="notify-option"><input id="reminder-notify" type="checkbox"> Notify me on this device <span class="integration-note">Only while this page is open. Your browser may ask permission.</span></label>
         <div class="dialog-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" id="save-reminder" value="default">Save reminder</button></div>
       </form>
     </dialog>
